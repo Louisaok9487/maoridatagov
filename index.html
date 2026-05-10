@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Māori Data Sovereignty</title>
+    <style>
+        /* --- GENTLE MAORI PALETTE --- */
+        :root {
+            --bg-color: #F4F1EA;       /* Light, warm sand */
+            --card-bg: #FFFFFF;        /* White */
+            --text-main: #2C3E50;      /* Dark Grey (Kōwhaiwhai black) */
+            --accent-red: #8E354A;     /* Muted Kōkōwai Red */
+            --accent-green: #5D7A68;   /* Muted Pounamu Green */
+            --accent-gold: #D4AC0D;    /* Subtle Ochre */
+            --border-color: #E0E0E0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* --- HEADER WITH SUBTLE PATTERN --- */
+        header {
+            background-color: var(--card-bg);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        /* Simulating Kowhaiwhai curves */
+        .koru-pattern {
+            height: 20px;
+            width: 100%;
+            background-image: radial-gradient(circle at 10px 10px, transparent 10px, var(--accent-green) 11px);
+            background-size: 20px 20px;
+            background-repeat: repeat-x;
+            opacity: 0.1;
+            margin-top: 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--accent-red);
+            margin: 0;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            font-weight: normal;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        /* --- MAIN CONTENT --- */
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .intro-text {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+            font-size: 1.1rem;
+        }
+
+        /* --- INTERACTIVE GRID (POU) --- */
+        .pou-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .pou-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--accent-green);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .pou-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        .pou-card h3 {
+            margin-top: 0;
+            color: var(--accent-red);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* The hidden detail section */
+        .pou-detail {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            opacity: 0;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        /* Class to add via JS to open the card */
+        .pou-card.open {
+            border-top-color: var(--accent-red);
+            background-color: #FAFAFA;
+        }
+
+        .pou-card.open .pou-detail {
+            max-height: 200px; /* Allow space for text */
+            opacity: 1;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        /* --- SIMPLE TOGGLE --- */
+        .toggle-section {
+            margin-top: 50px;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .toggle-btn {
+            background: transparent;
+            border: 2px solid var(--accent-green);
+            color: var(--accent-green);
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin: 0 10px;
+            font-size: 1rem;
+        }
+
+        .toggle-btn.active {
+            background: var(--accent-green);
+            color: white;
+        }
+
+        #toggle-result {
+            margin-top: 20px;
+            font-weight: bold;
+            min-height: 24px;
+            color: var(--text-main);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Te Kāhui Raraunga</h1>
+        <h2>Māori Data Governance Model</h2>
+        <div class="koru-pattern"></div>
+    </header>
+
+    <div class="container">
+        
+        <div class="intro-text">
+            <p>Data is a <strong>taonga</strong> (treasure). This interactive guide explains the 8 pillars (Pou) of the Māori Data Governance Model. Click the cards below to learn more without reading the full text.</p>
+        </div>
+
+        <!-- The Grid -->
+        <div class="pou-grid">
+            
+            <!-- Pou 1 -->
+            <div class="pou-card" onclick="togglePou(this)">
+                <h3>🏗️ Infrastructure</h3>
+                <p>Secure systems for Māori.</p>
+                <div class="pou-detail">
+                    Māori data infrastructure must be sovereign and secure. It requires physical and digital systems that Māori control, ensuring data is protected according to cultural values, not just technical standards.
+                </div>
+            </div>
+
+            <!-- Pou 2 -->
+            <div class="pou-card" onclick="togglePou(this)">
+                <h3>🎓 Capacities & Workforce</h3>
+                <p>Building Māori skills.</p>
+                <div class="pou-detail">
+                    We need a skilled Māori workforce capable of managing data. This involves training, education, and employment opportunities for Māori in data science, analysis, and governance to ensure self-determination.
+                </div>
+            </div>
+
+            <!-- Pou 3 -->
+            <div class="pou-card" onclick="togglePou(this)">
+                <h3>🛡️ Protection</h3>
+                <p>Safeguarding the data.</p>
+                <div class="pou-detail">
+                    Data must be protected from misuse. This includes legal, technical, and cultural safeguards to ensure data is not exploited and that it remains a taonga for the benefit of all Māori.
+                </div>
+            </div>
+
+            <!-- Pou 4 -->
+            <div class="pou-card" onclick="togglePou(this)">
+                <h3>📥 Collection</h3>
+                <p>Respectful gathering.</p>
+                <div class="pou-detail">
+                    Data collection processes must be culturally appropriate. Māori should have agency in what data is collected about them and how it is gathered, ensuring consent is genuine and informed.
+                </div>
+            </div>
+
+            <!-- Pou 5 -->
+            <div class="pou-card" onclick="togglePou(this)">
+                <h3>🔓 Access & Repatriation</h3>
+                <p>Right to access own data.</p>
+                <div class="pou-detail">
+                    Iwi and Māori communities must have guaranteed access to data about themselves. Repatriation ensures that data held by government or corporations can be returned to Māori control.
+                </div>
+            </div>
+
+            <!-- Pou 6 -->
+            <div class="pou-card" onclick="togglePou(this)">
+                <h3>⚖️ Use & Reuse</h3>
+                <p>Beneficial application.</p>
+                <div class="pou-detail">
+                    Data use must benefit Māori wellbeing. Secondary use of data (reusing it for new purposes) must be agreed upon by Māori, ensuring it aligns with their aspirations and values.
+                </div>
+            </div>
+
+            <!-- Pou 7 -->
+            <div class="pou-card" onclick="togglePou(this)">
+                <h3>✅ Quality & Integrity</h3>
+                <p>Trustworthy data.</p>
+                <div class="pou-detail">
+                    Data must be accurate and free from bias. Poor quality data can lead to harmful stereotypes or ineffective policy. Māori must ensure the integrity of data sets used about them.
+                </div>
+            </div>
+
+            <!-- Pou 8 -->
+            <div class="pou-card" onclick="togglePou(this)">
+                <h3>🏷️ Classification</h3>
+                <p>Categorizing sensitivity.</p>
+                <div class="pou-detail">
+                    Not all data is equal. We must classify data based on its sensitivity and tapu (sacredness). This ensures that high-risk data receives higher levels of protection and care.
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Interactive Toggle Section -->
+        <div class="toggle-section">
+            <h3>💡 Data Philosophy Check</h3>
+            <p>Which approach aligns with Te Kāhui Raraunga?</p>
+            
+            <button class="toggle-btn" onclick="checkPhilosophy('western')">Western View</button>
+            <button class="toggle-btn" onclick="checkPhilosophy('maori')">Māori View</button>
+
+            <div id="toggle-result"></div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Based on the Te Kahui Raraunga Māori Data Governance Model [1].</p>
+    </footer>
+
+    <script>
+        // Function to toggle the details of a Pou card
+        function togglePou(card) {
+            // First, close all other cards
+            const allCards = document.querySelectorAll('.pou-card');
+            allCards.forEach(c => {
+                if (c !== card) {
+                    c.classList.remove('open');
+                }
+            });
+
+            // Toggle the clicked card
+            card.classList.toggle('open');
+        }
+
+        // Function for the Philosophy Toggle
+        function checkPhilosophy(type) {
+            const resultDiv = document.getElementById('toggle-result');
+            const buttons = document.querySelectorAll('.toggle-btn');
+            
+            // Reset button styles
+            buttons.forEach(b => b.classList.remove('active'));
+
+            if (type === 'western') {
+                buttons[0].classList.add('active');
+                resultDiv.style.color = '#8E354A'; // Red
+                resultDiv.innerHTML = "❌ <strong>Data as an Asset:</strong> Treating data primarily as a commodity to be extracted and used. This ignores the cultural value (taonga) of the data.";
+            } else {
+                buttons[1].classList.add('active');
+                resultDiv.style.color = '#5D7A68'; // Green
+                resultDiv.innerHTML = "✅ <strong>Data as Taonga:</strong> Data is a treasure requiring protection, care, and Māori authority (mana motuhake). It drives wellbeing and sovereignty.";
+            }
+        }
+    </script>
+
+</body>
+</html>
